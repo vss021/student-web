@@ -1,3 +1,70 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 243 244 246;
+    --surface: 255 255 255;
+    --surface-hover: 243 246 252;
+    --foreground: 17 24 39;
+    --muted: 75 85 99;
+    --border: 220 224 230;
+    --control: 126 135 150;
+    --primary: 29 78 216;
+    --primary-hover: 30 64 175;
+    --primary-soft: 219 234 254;
+    --success: 21 118 58;
+    --success-hover: 22 95 50;
+    --success-soft: 220 252 231;
+    --warning: 146 64 14;
+    --warning-soft: 254 243 199;
+    --danger: 185 28 28;
+    --danger-hover: 153 27 27;
+    --danger-soft: 254 226 226;
+    --on-color: 255 255 255;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --background: 11 18 32;
+    --surface: 20 29 47;
+    --surface-hover: 29 41 64;
+    --foreground: 232 237 245;
+    --muted: 160 174 196;
+    --border: 45 58 82;
+    --control: 107 123 151;
+    --primary: 125 176 255;
+    --primary-hover: 160 198 255;
+    --primary-soft: 27 48 88;
+    --success: 94 214 138;
+    --success-hover: 134 228 168;
+    --success-soft: 18 60 40;
+    --warning: 250 200 90;
+    --warning-soft: 66 48 14;
+    --danger: 252 142 142;
+    --danger-hover: 254 176 176;
+    --danger-soft: 78 28 34;
+    --on-color: 10 18 34;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-primary;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
